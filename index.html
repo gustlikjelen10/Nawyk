@@ -2,6 +2,12 @@
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontrola nawyków</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f7d5b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nawyki">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--tx:#1b1f24;--mu:#6b7280;--ac:#2f7d5b;--bad:#c4504a;--bd:#e5e7eb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1b2026;--tx:#eef0f3;--mu:#9aa3ae;--ac:#4cc38a;--bad:#e07a74;--bd:#2a313a;color-scheme:dark}}
@@ -133,4 +139,5 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]
  else if(a==='del'){if(delArm===id){var dk=['cats'];S.ev.forEach(function(x){if(x.c===id&&dk.indexOf(mk(x.ts))<0)dk.push(mk(x.ts))});S.cats=S.cats.filter(function(c){return c.id!==id});S.ev=S.ev.filter(function(x){return x.c!==id});delArm=null;save(dk)}else delArm=id;render()}});
 render();
 initDb();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script></body></html>
