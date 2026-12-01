@@ -59,7 +59,7 @@ function mk(ts){var d=new Date(ts);return'm_'+d.getFullYear()+'-'+('0'+(d.getMon
 var sb=null,q=Promise.resolve(),cfg=SB_URL.indexOf('http')===0;
 function stat(t){window._st=t;var s=document.getElementById('st');if(s)s.textContent=t}
 function monthsOf(){var o=[];S.ev.forEach(function(x){var k=mk(x.ts);if(o.indexOf(k)<0)o.push(k)});return o}
-function save(keys){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(sb&&keys)keys.forEach(function(k){var c=JSON.parse(JSON.stringify(S));q=q.then(function(){return sync(k,c)}).then(function(){stat('☁️ zapisano')},function(){stat('⚠️ błąd zapisu')})})}
+function save(keys){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(sb&&keys)keys.forEach(function(k){var c=JSON.parse(JSON.stringify(S));q=q.then(function(){return sync(k,c)}).then(function(){stat('☁️ zapisano')},function(e){stat('⚠️ błąd zapisu: '+((e&&e.message)||''))})})}
 function ql(ids){return'('+ids.map(function(i){return'"'+i+'"'}).join(',')+')'}
 async function sync(k,c){var r;
  if(k==='cats'){var rows=c.cats.map(function(x){return{id:x.id,n:x.n,e:x.e,t:x.t}});
@@ -71,7 +71,7 @@ async function sync(k,c){var r;
  var de=sb.from('habit_events').delete().gte('ts',a).lt('ts',b);if(ev.length)de=de.not('id','in',ql(ev.map(function(x){return x.id})));
  r=await de;if(r.error)throw r.error}
 async function pull(){var a=await sb.from('habit_cats').select('*'),b=await sb.from('habit_events').select('*').order('ts');
- if(a.error||b.error){stat('⚠️ błąd bazy, dane lokalne');render();return}
+ if(a.error||b.error){var er=a.error||b.error;stat('⚠️ '+(er.message||'błąd bazy')+' (dane lokalne)');render();return}
  if(!a.data.length){save(['cats'].concat(monthsOf()))}
  else{S.cats=a.data.map(function(r){return{id:r.id,n:r.n,e:r.e,t:+r.t}});S.ev=b.data.map(function(r){return{id:r.id,c:r.cat,k:r.k,ts:+r.ts,g:r.g||undefined}});try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
  stat('☁️ zsynchronizowano');render()}
