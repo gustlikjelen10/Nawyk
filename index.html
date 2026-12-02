@@ -87,8 +87,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function d0(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
 function dd(a,b){return Math.round((d0(b)-d0(a))/DAY)}
 function evs(c,k){return S.ev.filter(function(x){return x.c===c.id&&(!k||x.k===k)})}
-function free(c){var s=evs(c,'s').map(function(x){return x.ts}),l=Math.max.apply(null,[c.t].concat(s));return dd(l,Date.now())}
-function best(c){var p=[c.t].concat(evs(c,'s').map(function(x){return x.ts})).sort(function(a,b){return a-b}),m=0;p.push(Date.now());for(var i=1;i<p.length;i++)m=Math.max(m,dd(p[i-1],p[i]));return m}
+function sl(c){return evs(c,'s').map(function(x){return x.ts}).sort(function(a,b){return a-b})}
+function free(c){var s=sl(c);if(!s.length)return Math.max(0,dd(c.t,Date.now()));return Math.max(0,dd(s[s.length-1],Date.now())-1)}
+function best(c){var s=sl(c);if(!s.length)return Math.max(0,dd(c.t,Date.now()));var m=dd(c.t,s[0]);for(var i=1;i<s.length;i++)m=Math.max(m,dd(s[i-1],s[i])-1);return Math.max(0,m,dd(s[s.length-1],Date.now())-1)}
 function cnt(c,k,days,off){var t0=d0(Date.now())-(days-1+(off||0))*DAY,t1=d0(Date.now())+DAY-(off||0)*DAY;return evs(c,k).filter(function(x){return x.ts>=t0&&x.ts<t1}).length}
 function dni(n){return n===1?'dzień':'dni'}
 function add(id,k){var e={id:Date.now()+'',c:id,k:k,ts:Date.now()};S.ev.push(e);save([mk(e.ts)]);lastId=e.id;sheet();render()}
